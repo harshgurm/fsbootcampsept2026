@@ -1,0 +1,16 @@
+<h1>Customer Information</h1>
+<form #customerForm="ngForm" (ngSubmit)="submitForm()">
+  <label for="name">Name:</label>
+  <input type="text" id="name" name="name" [(ngModel)]="customer.name" #customerName="ngModel" minlength="5" maxlength="100" required>
+
+  <br>Touched: {{customerName.touched}}
+  <br>Valid: {{customerName.valid}}
+
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email" [(ngModel)]="customer.email">
+  
+  <label for="phone">Phone:</label>
+  <input type="tel" id="phone" name="phone" [(ngModel)]="customer.phone">
+  
+  <input type="submit" value="Submit">
+</form>
