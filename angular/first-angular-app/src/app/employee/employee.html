@@ -1,6 +1,6 @@
 <h1>Employee List</h1>
 <ul>
 @for(employee of employees; track employee.name){
-  <li>{{ employee.name }}, {{ employee.age }}, {{ employee.role }}</li>
+  <li><a [routerLink]="['/employee', employee.id]">{{ employee.name }}, {{ employee.age }}, {{ employee.role }}</a></li>
 }
 </ul>

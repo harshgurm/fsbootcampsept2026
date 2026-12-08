@@ -1,8 +1,11 @@
-<h1>Main Component</h1>
+
+
+<app-navbar></app-navbar>
+<router-outlet />
 
 <!-- <h1>Welcome to {{ title() }}</h1> -->
-<h1>Welcome to {{ projectName }}</h1>
-<p [class]="showStyle ? 'bgred' : ''">Project: {{ projectName }}</p>
+<h3>Footer @ 2026. All rights reserved.</h3>
+<!-- <p [class]="showStyle ? 'bgred' : ''">Project: {{ projectName }}</p>
 <p [class]="cssVariable">Project:  projectName </p>
 <p [class]="{ 'bgred': !showStyle, 'bgblue': showStyle }" [style.font-size]="'100px'">Project:  projectName </p>
 <img src="{{imgUrl}}" alt="Angular Logo" width="200">
@@ -13,22 +16,23 @@
 <input type="text" placeholder="Enter project name" [(ngModel)]="projectName" #projectNameInput>
 
 <h2 [class.bgred]="true">Project Name</h2>Right HERE {{ projectNameInput.value }}
+ -->
 
-<button (click)="changeProjectName()">Change Project Name</button>
+<!-- <button (click)="changeProjectName()">Change Project Name</button> -->
 
-@if(showStyle) {
+<!-- @if(showStyle) {
   <app-customer></app-customer>
 } @else {
   <p>Show Style is false</p>
-}
+} -->
 
 <!-- <input type="text" [(ngModel)]="firstName" #firstNameInput>
 
 {{ firstNameInput.value }} -->
 
 <!-- <app-student></app-student> -->
- <app-student/>
+ <!-- <app-student/>
 
  <app-employee></app-employee>
 
-<router-outlet />
+ <app-reactive-forms></app-reactive-forms> -->

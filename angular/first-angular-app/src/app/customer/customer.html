@@ -1,16 +1,37 @@
-<h1>Customer Information</h1>
-<form #customerForm="ngForm" (ngSubmit)="submitForm()">
-  <label for="name">Name:</label>
-  <input type="text" id="name" name="name" [(ngModel)]="customer.name" #customerName="ngModel" minlength="5" maxlength="100" required>
+<h1>Customer Information 123</h1>
+<form #customerForm="ngForm" (submit)="submitForm()">
 
-  <br>Touched: {{customerName.touched}}
-  <br>Valid: {{customerName.valid}}
-
-  <label for="email">Email:</label>
-  <input type="email" id="email" name="email" [(ngModel)]="customer.email">
-  
-  <label for="phone">Phone:</label>
-  <input type="tel" id="phone" name="phone" [(ngModel)]="customer.phone">
-  
-  <input type="submit" value="Submit">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" [(ngModel)]="customer.name" minlength="5" required #fullName="ngModel">
+    <div>
+      @if(fullName.touched && fullName.errors?.['required']){
+        <div style="color:red">Name is required</div>
+      }
+      @if(fullName.touched && fullName.errors?.['minlength']){
+        <div style="color:red">Name must be at least 5 characters long</div>
+      }
+    </div>
+    Errors: {{ fullName.errors | json }}<br>
+    <br>
+ 
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" [(ngModel)]="customer.email" required #fullEmail="ngModel" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+  Errors: {{ fullEmail.errors | json }}<br>
+      <div>
+      @if(fullEmail.touched && fullEmail.errors?.['required']){
+        <div style="color:red">Email is required</div>
+      }
+      @if(fullEmail.touched && fullEmail.errors?.['pattern']){
+        <div style="color:red">Email is not valid</div>
+      }
+    </div>
+    <br>
+ 
+    <label for="phone">Phone:</label>
+    <input type="tel" id="phone" name="phone" [(ngModel)]="customer.phone">
+ 
+    <br>
+ 
+    <input type="submit" value="Submit">
+ 
 </form>

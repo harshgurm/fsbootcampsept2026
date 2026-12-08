@@ -1,0 +1,30 @@
+<h1>Reactive Forms</h1>
+<p>{{ loginForm.value | json }}</p>
+<p>{{ loginForm.get('username')?.errors | json }}</p>
+
+<form [formGroup]="loginForm" (ngSubmit)="submitForm(loginForm)">
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" formControlName="username">
+    <br>
+    @if(loginForm.get('username')?.touched && loginForm.get('username')?.errors?.['required']){
+        <div style="color:red">Username is required</div>
+    }
+    @if(loginForm.get('username')?.touched && loginForm.get('username')?.errors?.['minlength']){
+        <div style="color:red">Username must be at least 3 characters long</div>
+    }
+    <br>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" formControlName="password">
+    <br>
+
+    @if(loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['required']){
+        <div style="color:red">Password is required</div>
+    }
+    @if(loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['invalidPassword']){
+        <div style="color:red">Password is invalid</div>
+    }
+    {{ loginForm.get('password')?.errors | json }}
+    <button type="submit">Login</button>
+</form>

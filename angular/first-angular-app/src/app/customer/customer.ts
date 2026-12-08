@@ -18,7 +18,7 @@ export class Customer {
   };
 
     submitForm() {
-      console.log('Form submitted:', this.customer);
+      console.log('Coming here', this.customer);
     }
 
   }

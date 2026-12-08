@@ -4,10 +4,12 @@ import { Customer } from './customer/customer';
 import { Student } from './student/student';
 import { FormsModule } from '@angular/forms';
 import { Employee } from './employee/employee';
+import { ReactiveForms } from './reactive-forms/reactive-forms';
+import { Navbar } from './navbar/navbar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Customer, Student, FormsModule, Employee],
+  imports: [RouterOutlet, Customer, Student, FormsModule, Employee, ReactiveForms, Navbar],
   templateUrl:'./app.html',
   styleUrl: './app.css'
 })
