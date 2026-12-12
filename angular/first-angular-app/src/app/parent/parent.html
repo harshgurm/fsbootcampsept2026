@@ -1,0 +1,11 @@
+<h1>{{ name }}</h1>
+
+@for(student of students; track student.name) {
+  <p>{{ student.name }}</p>
+  <p>{{ student.age }}</p>
+  <p>{{ student.major }}</p>
+}
+
+<input type="text" [(ngModel)]="name"/>
+
+<app-child [childName]="name" [Childstudents]="students" (userName)="getChildData($event)"></app-child>

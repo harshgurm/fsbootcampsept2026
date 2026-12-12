@@ -2,8 +2,11 @@ const {sequelize} = require('./connection');
 const express = require('express');
 const app = express();
 const PORT = 3000;
+const cors = require('cors');
 const Department = require('./models/department');
 const Employee = require('./models/employee');
+
+app.use(cors());
 
 Department.hasMany(Employee, { foreignKey: 'departmentId' });
 Employee.belongsTo(Department, { foreignKey: 'departmentId' });

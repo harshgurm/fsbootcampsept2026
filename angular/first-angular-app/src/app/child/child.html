@@ -1,0 +1,11 @@
+<h1>Child Component</h1>
+<p>{{ childName }}</p>
+
+<!-- <input type="text" [(ngModel)]="childName"/> -->
+<input type="text" [value]="childName" #inputVal/>
+<button (click)="getValue(inputVal.value)">Send Name to Parent</button>
+@for(student of Childstudents; track student.name) {
+  <p>{{ student.name }}</p>
+  <p>{{ student.age }}</p>
+  <p>{{ student.major }}</p>
+}

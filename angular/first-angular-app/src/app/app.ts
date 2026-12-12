@@ -26,6 +26,12 @@ export class App {
 
   firstName = "";
 
+  count = signal(0);
+
+  updateCount() {
+    this.count.update((currentCount) => currentCount + 1);
+  }
+
   changeProjectName() {
     // console.log('Changing project name...');
     // this.projectName = 'New Project Name';

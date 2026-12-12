@@ -19,6 +19,14 @@ export const routes: Routes = [
     loadComponent: () => import('./student/student').then((m) => m.Student),
   },
   {
+    path: 'parent',
+    loadComponent: () => import('./parent/parent').then((m) => m.Parent),
+  },
+  {
+    path: 'departments',
+    loadComponent: () => import('./departments/departments').then((m) => m.Departments),
+  },
+  {
     path: '',
     redirectTo: '/customer',
     pathMatch: 'full',
