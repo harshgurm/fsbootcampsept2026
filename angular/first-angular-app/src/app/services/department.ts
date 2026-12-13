@@ -11,6 +11,10 @@ export class Department {
   http:HttpClient = inject(HttpClient);
 
   getDepartments() {
-    return this.http.get('http://localhost:3000/departments');
+    return this.http.get<any[]>('http://localhost:3000/departments');
+  }
+
+  deleteEmployee(id: number) {
+    return this.http.delete<any>(`http://localhost:3000/departments/${id}`);
   }
 }
