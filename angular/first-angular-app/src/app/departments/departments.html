@@ -1,16 +1,15 @@
-<!-- @if(departments.length > 0) { -->
-  <!-- <ul>
-    @for(department of departments; track department.departmentId) {
+@if(departments().length > 0) {
+  <ul>
+    @for(department of departments(); track department.departmentId) {
       <li>{{department.departmentName}}</li>
+      <button (click)="deleteDepartment(department.departmentId)">Delete</button>
     }
-  </ul> -->
-<!-- } @else {
+  </ul>
+} @else {
   <p>No departments available.</p>
-} -->
+}
 
-{{ this.departments$ | json}}
-
-@if (departments$ | async; as departments) {
+<!-- @if (departments$ | async; as departments) {
   <ul>
     @for(dep of departments; track dep.departmentId) {
       <li>{{dep.departmentName}}</li>
@@ -19,4 +18,4 @@
   </ul>
 } @else {
     <p>Loading departments...</p>
-}
+} -->

@@ -14,7 +14,11 @@ export class Department {
     return this.http.get<any[]>('http://localhost:3000/departments');
   }
 
-  deleteEmployee(id: number) {
+  deleteDepartments(id: number) {
     return this.http.delete<any>(`http://localhost:3000/departments/${id}`);
+  }
+
+   updateDepartments(id: number, data: any) {
+    return this.http.put<any>(`http://localhost:3000/departments/${id}`, data);
   }
 }
